@@ -51,8 +51,8 @@ install_kubevirt() {
     operator_manifest="$1"
     cr_manifest="$2"
 
-    _kubectl apply -f ${operator_manifest}
-    _kubectl apply -f ${cr_manifest}
+    _kubectl apply --server-side --force-conflicts -f ${operator_manifest}
+    _kubectl apply --server-side --force-conflicts -f ${cr_manifest}
     _kubectl wait -n kubevirt kubevirts kubevirt --for condition=Available --timeout 15m
 }
 
